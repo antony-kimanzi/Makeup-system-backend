@@ -4,11 +4,10 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "dev": "node --watch --import tsx src/index.js",
-    "build": "prisma generate && tsc",
-    "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit",
-    "create-user": "tsx scripts/create-user.js"
+    "dev": "node --watch src/index.js",
+    "build": "prisma generate",
+    "start": "node src/index.js",
+    "create-user": "node scripts/create-user.js"
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",
