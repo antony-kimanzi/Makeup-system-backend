@@ -9,7 +9,7 @@
     "start": "node src/index.js",
     "build": "prisma generate && node src/index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "prisma skills sync || exit 0",
+    "postinstall": "prisma generate",
     "prisma:generate": "prisma7 generate --config .config/prisma-orm.ts",
     "db:migrate": "prisma7 migrate dev --config .config/prisma-orm.ts",
     "db:deploy": "prisma7 migrate deploy --config .config/prisma-orm.ts",
@@ -27,6 +27,8 @@
   },
   "homepage": "https://github.com/golder78/makeup-system-#readme",
   "dependencies": {
+    "@prisma/prisma7": "^7.10.1",
+    "prisma": "^8.0.0-rc.34",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcrypt": "^6.0.0",
@@ -40,8 +42,6 @@
     "pg": "^8.16.3"
   },
   "devDependencies": {
-    "@prisma/prisma7": "^7.10.1",
-    "prisma": "^8.0.0-rc.34",
     "tsx": "^4.23.15"
   }
 }
