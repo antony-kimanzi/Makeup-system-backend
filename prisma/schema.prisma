@@ -1,7 +1,7 @@
 generator client {
-  provider               = "prisma-client"
-  output                 = "../src/generated/prisma"
-  generatedFileExtension = "js" // Key: generate JavaScript files instead of TypeScript
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm" // Keep this, your project is ESM
 }
 
 datasource db {
