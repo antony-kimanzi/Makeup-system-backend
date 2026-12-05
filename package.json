@@ -2,13 +2,13 @@
   "name": "makeup-system",
   "version": "1.0.0",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "src/index.js",
   "scripts": {
-    "dev": "node --watch --import tsx src/index.ts",
+    "dev": "node --watch --import tsx src/index.js",
     "build": "prisma generate && tsc",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "seed": "node --env-file=.env --import tsx prisma/seed.ts"
+    "create-user": "tsx scripts/create-user.js"
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",
