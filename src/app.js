@@ -16,14 +16,39 @@ import { errorHandler } from "./middleware/error-handler.js";
 import { requireAuth } from "./middleware/require-auth.js";
 
 const app = express();
+
+// Use an environment variable for the frontend URL, with a fallback for local dev
+const allowedOrigins = [
+  "http://localhost:5173", // Vite local dev default
+  process.env.FRONTEND_URL, // The deployed URL you'll set on Render
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like mobile apps or curl requests)
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.indexOf(origin) !== -1) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true, // Crucial for sending cookies/sessions
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 app.use(helmet());
-app.use(cors());
 app.use(morgan("dev"));
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-const frontendDirectory = fileURLToPath(new URL("../frontend/", import.meta.url));
+const frontendDirectory = fileURLToPath(
+  new URL("../frontend/", import.meta.url),
+);
 app.use(express.static(frontendDirectory));
 
 app.get("/health", (req, res) => {
