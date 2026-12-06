@@ -26,16 +26,19 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests with no origin (like mobile apps or curl requests)
       if (!origin) return callback(null, true);
 
+      // Check if the origin is in our allowed list
       if (allowedOrigins.indexOf(origin) !== -1) {
         callback(null, true);
       } else {
-        callback(new Error("Not allowed by CORS"));
+        // Log it so you can see what URL is being blocked
+        console.log(`Blocked by CORS: ${origin}`);
+        // Pass false instead of an Error to avoid crashing the server
+        callback(null, false);
       }
     },
-    credentials: true, // Crucial for sending cookies/sessions
+    credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
