@@ -41,10 +41,10 @@ export async function login(req, res, next) {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000, // must match JWT_EXPIRES_IN
-      path: "/",
+      secure: true, // REQUIRED for SameSite=None
+      sameSite: "none", // REQUIRED for cross-site cookies
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+      path: "/", // Makes cookie available to all routes
     });
 
     res.json({ id: user.id, email: user.email });
